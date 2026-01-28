@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>BAB22</title>
+    
+
+  </head>
+    
+  <body>
+  <!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>BAB1</title>
+    
+
+  </head>
+    
+  <body>
+  <!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Latihan Kosakata</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    background: #f4f4f4;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+  }
+  .card {
+    background: white;
+    padding: 30px;
+    width: 400px;
+    text-align: center;
+    border-radius: 8px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+  }
+  input {
+    width: 90%;
+    padding: 8px;
+    margin-top: 15px;
+  }
+  button {
+    margin-top: 20px;
+    padding: 8px 15px;
+    cursor: pointer;
+  }
+  .result {
+    font-size: 18px;
+    font-weight: bold;
+  }
+  .wrong { color: red; }
+  .correct { color: green; }
+  ol { text-align:left; max-height:400px; overflow:auto; }
+</style>
+</head>
+<body>
+
+<div class="card">
+  <h2 id="question"></h2>
+  <input type="text" id="answerInput" placeholder="Tulis jawaban di sini">
+  <br>
+  <button id="nextBtn">Selanjutnya</button>
+</div>
+
+<script>
+let questions = [
+{ soal: "(으)니까", jawaban: "karena" },
+{ soal: "연고", jawaban: "salep" },
+{ soal: "(으)ㄴ 후에", jawaban: "setelah" },
+{ soal: "파스", jawaban: "koyo" },
+{ soal: "의약품", jawaban: "obat-obatan" },
+{ soal: "치료 법", jawaban: "metode pengobatan" },
+{ soal: "구입", jawaban: "pembelian" },
+{ soal: "물어보다", jawaban: "bertanya" },
+{ soal: "열이나다", jawaban: "demam" },
+{ soal: "콧물이 나다", jawaban: "pilek" },
+{ soal: "목이 붓다", jawaban: "leher bengkak" },
+{ soal: "기침을 하다", jawaban: "batuk" },
+{ soal: "어지럽다", jawaban: "pusing" },
+{ soal: "가렵다", jawaban: "gatal" },
+{ soal: "소화가 안 되다", jawaban: "gangguan pencernaan" },
+{ soal: "배탈이 나다", jawaban: "diare" },
+{ soal: "설사를 하다", jawaban: "diare" },
+{ soal: "토하다", jawaban: "muntah" },
+{ soal: "뼈가 부러지다", jawaban: "patah tulang" },
+{ soal: "손이 베이다", jawaban: "tangan tersayat" },
+{ soal: "마스크", jawaban: "masker" },
+{ soal: "비상약", jawaban: "obat darurat" },
+{ soal: "졸리다", jawaban: "mengantuk" },
+{ soal: "보관 하다", jawaban: "menyimpan" },
+{ soal: "노란색", jawaban: "kuning" },
+{ soal: "알약", jawaban: "pil" },
+{ soal: "밴드", jawaban: "plaster" },
+{ soal: "반창고", jawaban: "hansaplast" },
+{ soal: "소독약", jawaban: "obat antiseptik" },
+{ soal: "연고를 바르다", jawaban: "mengoleskan salep" },
+{ soal: "밴드를 붙이다", jawaban: "menempelkan plester" },
+{ soal: "파스를 붙이다", jawaban: "menempelkan koyo" },
+{ soal: "찜질을 하다", jawaban: "mengompres" },
+{ soal: "영양제", jawaban: "suplemen" },
+{ soal: "붕대", jawaban: "perban" },
+{ soal: "붕대를 감다", jawaban: "memperban" },
+{ soal: "계속", jawaban: "terus menerus" },
+{ soal: "뭘 도와 드릴까요?", jawaban: "ada yang bisa saya bantu?" },
+{ soal: "약사", jawaban: "apoteker" },
+{ soal: "조제하다", jawaban: "meracik obat" },
+{ soal: "명칭", jawaban: "nama" },
+{ soal: "주의 사항", jawaban: "hal yang perlu diperhatikan" },
+{ soal: "적히다", jawaban: "tertulis" },
+{ soal: "휴일 지킴이 약국", jawaban: "apotik yang buka saat hari libur" },
+{ soal: "검색하다", jawaban: "mencari (browsing)" },
+{ soal: "안전 상비의약 품", jawaban: "obat-obatan penting" },
+{ soal: "판매하다", jawaban: "menjual" },
+];
+
+// Acak soal
+questions = questions.sort(() => Math.random() - 0.5);
+
+let index = 0;
+let score = 0;
+let userAnswers = [];
+
+const questionEl = document.getElementById("question");
+const answerInput = document.getElementById("answerInput");
+const nextBtn = document.getElementById("nextBtn");
+const card = document.querySelector(".card");
+
+function showQuestion() {
+  questionEl.textContent = "Soal " + (index + 1) + ": " + questions[index].soal;
+  answerInput.value = "";
+  answerInput.focus();
+}
+
+nextBtn.addEventListener("click", () => {
+  const userAnswer = answerInput.value.trim().toLowerCase();
+  userAnswers[index] = userAnswer; // simpan jawaban sesuai index
+
+  if (userAnswer === questions[index].jawaban) {
+    score++;
+  }
+
+  index++;
+  if (index < questions.length) {
+    showQuestion();
+  } else {
+    showResult();
+  }
+});
+
+function showResult() {
+  let answerList = "";
+  questions.forEach((q, i) => {
+    if (userAnswers[i] === q.jawaban) {
+      answerList += `<li>${q.soal} = <span class="correct">${q.jawaban}</span></li>`;
+    } else {
+      answerList += `<li>${q.soal} = <span class="correct">${q.jawaban}</span><br>
+                     Jawaban kamu: <span class="wrong">${userAnswers[i] || "(kosong)"}</span></li>`;
+    }
+  });
+
+  card.innerHTML = `
+    <h2>Hasil</h2>
+    <p class="result">Nilai: ${score} / ${questions.length}</p>
+    <hr>
+    <p>Kunci Jawaban:</p>
+    <ol>${answerList}</ol>
+  `;
+}
+
+showQuestion();
+</script>
+
+</body>
+</html>
+    
+  </body>
+  
+</html>
